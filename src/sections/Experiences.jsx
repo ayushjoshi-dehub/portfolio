@@ -1,10 +1,12 @@
 import { Timeline } from "../components/Timeline";
-import { experiences } from "../constants";
+import { education, experiences } from "../constants";
+
 const Experiences = () => {
   return (
-    <div className="w-full">
-      <Timeline data={experiences} />
-    </div>
+    <>
+      <Timeline id="experience" title="Work Experience" data={experiences} />
+      <Timeline id="education" title="Education" data={education} />
+    </>
   );
 };
 

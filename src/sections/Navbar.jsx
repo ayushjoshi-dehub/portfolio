@@ -1,59 +1,39 @@
-import React, { useState, useEffect } from "react";
-// Note: If on Framer Motion v10 or older, change this import back to: import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
+const links = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Projects", id: "work" },
+  { label: "Experience", id: "experience" },
+  { label: "Education", id: "education" },
+  { label: "Contact", id: "contact" },
+];
+
 function Navigation({ onLinkClick, activeSection }) {
-  const links = ["Home", "About", "Work", "Contact"];
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  
   return (
-    <ul className="nav-ul flex flex-col gap-4 sm:flex-row sm:gap-2 items-center justify-center relative">
-      {links.map((link, index) => {
-        const lowerLink = link.toLowerCase();
-        const isActive = activeSection === lowerLink;
-
+    <ul className="relative z-20 flex flex-col items-center justify-center gap-2 lg:flex-row lg:gap-1">
+      {links.map(({ label, id }) => {
+        const isActive = activeSection === id;
         return (
-          <li 
-            key={link} 
-            className="nav-li list-none relative px-4 py-2 rounded-full cursor-pointer transition-all duration-200"
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            {/* Hover Background Pill Slider */}
-            {hoveredIndex === index && (
-              <motion.div
-                layoutId="hoverBgPill"
-                className="absolute inset-0 bg-white/5 rounded-full z-0 hidden sm:block"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              />
-            )}
-
-            {/* Active Section Underline (ScrollSpy Indicator) */}
+          <li key={id} className="nav-li relative list-none rounded-full px-3 py-2">
             {isActive && (
-              <motion.div 
-                layoutId="activeSectionLine"
-                className="absolute bottom-0 left-4 right-4 h-[2px] bg-aqua hidden sm:block z-10"
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              <motion.div
+                layoutId="activeNavigationPill"
+                className="absolute inset-0 rounded-full bg-aqua/10"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}
-
             <motion.a
-              className="nav-link font-medium relative z-10 block text-lg sm:text-base outline-none"
-              href={`#${lowerLink}`}
+              className="nav-link relative z-10 block rounded-full px-1 text-center text-base font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-aqua"
+              href={`#${id}`}
               onClick={onLinkClick}
-              // Accessible keyboard focus triggers hover state
-              onFocus={() => setHoveredIndex(index)}
-              onBlur={() => setHoveredIndex(null)}
-              animate={{ 
-                y: hoveredIndex === index ? -2 : 0,
-                color: isActive || hoveredIndex === index ? "#33c2cc" : "#a3a3a3" 
-              }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              aria-current={isActive ? "location" : undefined}
+              animate={{ color: isActive ? "#33c2cc" : "#a3a3a3" }}
+              whileHover={{ y: -1 }}
+              transition={{ type: "spring", stiffness: 400, damping: 24 }}
             >
-              {link}
+              {label}
             </motion.a>
           </li>
         );
@@ -72,8 +52,8 @@ const Navbar = () => {
 
   // 1. Scroll Spy Logic: Detects what section is currently visible on screen
   useEffect(() => {
-    const sections = ["home", "about", "work", "contact"];
-    
+    const sections = links.map(({ id }) => id);
+
     const handleScrollSpy = () => {
       const scrollPosition = window.scrollY + 200; // Offset for navbar height
 
@@ -94,16 +74,14 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScrollSpy);
   }, []);
 
-  // 2. Smart Hide Logic: Hides header on scroll-down, reveals on scroll-up
   useEffect(() => {
     const handleScrollDirection = () => {
-      // Don't hide navbar if mobile drawer is currently open
       if (isOpen) return;
 
       if (window.scrollY > lastScrollY && window.scrollY > 80) {
-        setHidden(true); // Scrolling down
+        setHidden(true);
       } else {
-        setHidden(false); // Scrolling up
+        setHidden(false);
       }
       setLastScrollY(window.scrollY);
     };
@@ -120,74 +98,58 @@ const Navbar = () => {
       }}
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="fixed inset-x-0 top-0 z-50 w-full backdrop-blur-lg bg-primary/40 overflow-visible border-b border-white/5"
+      className="fixed inset-x-0 top-0 z-50 w-full border-b border-white/5 bg-primary/75 backdrop-blur-xl"
     >
       <div className="mx-auto px-6 max-w-7xl">
         <div className="flex items-center justify-between h-16">
           
-          {/* Logo / Profile Interactive Link */}
-          <a href="#home" className="relative flex items-center gap-3 group" onClick={closeMenu}>
-            <div className="relative">
-              <img
-                src="/assets/profile.jpg"
-                alt="Ayush"
-                className="w-9 h-9 rounded-full object-cover border-2 border-aqua group-hover:scale-105 group-hover:border-white transition-all duration-300"
-              />
-
-              {/* Floating Enlarged Preview */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-12 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 pointer-events-none z-50">
-                <div className="relative w-40 h-40 rounded-full overflow-hidden border-2 border-aqua shadow-[0_0_30px_#33c2cc]">
-                  <img
-                    src="/assets/profile.jpg"
-                    alt="Ayush Large"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0">
-                    <div className="absolute w-full h-1 bg-aqua opacity-70 animate-scan" />
-                  </div>
-                  <div className="absolute inset-0 rounded-full border border-aqua/50 animate-ping" />
-                </div>
-              </div>
-            </div>
-
-            <span className="text-xl font-bold text-neutral-400 group-hover:text-white group-hover:tracking-wide transition-all duration-300">
+          <a
+            href="#home"
+            className="group flex items-center gap-3"
+            onClick={closeMenu}
+          >
+            <img
+              src="/assets/profile.jpg"
+              alt=""
+              className="size-9 rounded-full border-2 border-aqua object-cover transition group-hover:border-white"
+            />
+            <span className="text-lg font-bold text-white transition group-hover:text-aqua">
               Ayush Joshi
             </span>
           </a>
 
-          {/* Hamburger Trigger button with scale down on press feedback */}
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
             whileTap={{ scale: 0.9 }}
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden p-2 rounded-lg hover:bg-white/5"
-            aria-label="Toggle navigation menu"
+            className="flex cursor-pointer rounded-lg p-2 text-neutral-400 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-aqua lg:hidden"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             <img
-              src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
-              className="w-6 h-6"
-              alt="toggle"
+              src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
+              className="size-6"
+              alt=""
             />
           </motion.button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden sm:flex">
+          <nav aria-label="Primary navigation" className="hidden lg:flex">
             <Navigation activeSection={activeSection} />
           </nav>
         </div>
       </div>
 
-      {/* Mobile Accordion Navigation Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="w-full bg-primary/95 backdrop-blur-xl sm:hidden border-b border-white/5 absolute top-full left-0 origin-top overflow-hidden"
+            id="mobile-navigation"
+            className="absolute left-0 top-full w-full origin-top overflow-hidden border-b border-white/5 bg-primary/95 backdrop-blur-xl lg:hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
           >
-            <nav className="py-6 px-6">
+            <nav aria-label="Primary navigation" className="px-6 py-6">
               <Navigation onLinkClick={closeMenu} activeSection={activeSection} />
             </nav>
           </motion.div>

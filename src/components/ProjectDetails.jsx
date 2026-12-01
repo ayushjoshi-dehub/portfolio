@@ -1,73 +1,88 @@
-import React from "react";
-// Note: If using Framer Motion v11+, "motion/react" is correct. 
-// If on v10 or older, change this import to: import { motion } from "framer-motion";
-import { motion } from "motion/react"; 
+import { motion } from "motion/react";
 
 const ProjectDetails = ({
   title,
   description,
-  subDescription = [], // Added default empty array to prevent crashing if undefined
+  subDescription = [],
   image,
-  tags = [],           // Added default empty array
-  href,
+  tags = [],
+  links = [],
   closeModal,
 }) => {
   return (
-    // Clicking the backdrop will now also close the modal gracefully
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-hidden backdrop-blur-sm bg-black/40"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
       onClick={closeModal}
     >
       <motion.div
-        className="relative max-w-2xl border shadow-sm rounded-2xl bg-gradient-to-l from-midnight to-navy border-white/10 mx-4"
-        initial={{ opacity: 0, scale: 0.85 }} // Smooth scale instead of 0.5 look
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} project details`}
+        className="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-gradient-to-l from-midnight to-navy shadow-sm"
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.85 }}
-        onClick={(e) => e.stopPropagation()} // Prevents closing when clicking inside the modal
+        onClick={(event) => event.stopPropagation()}
       >
         <button
           onClick={closeModal}
-          className="absolute p-2 rounded-sm top-5 right-5 bg-midnight hover:bg-gray-500 transition-colors"
+          className="absolute right-4 top-4 z-10 rounded-full bg-black/60 p-2 transition hover:bg-black"
           aria-label="Close modal"
         >
-          <img src="assets/close.svg" className="w-6 h-6" alt="Close" />
+          <img src="/assets/close.svg" className="size-6" alt="" />
         </button>
-        
-        <img src={image} alt={title} className="w-full rounded-t-2xl object-cover max-h-72" />
-        
-        <div className="p-5">
-          <h5 className="mb-2 text-2xl font-bold text-white">{title}</h5>
-          <p className="mb-3 font-normal text-neutral-400">{description}</p>
-          
+
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            className="max-h-72 w-full rounded-t-2xl object-cover"
+          />
+        ) : (
+          <div className="grid min-h-48 place-items-center rounded-t-2xl bg-[radial-gradient(circle_at_50%_35%,rgba(51,194,204,0.22),transparent_55%),linear-gradient(135deg,#1f1e39,#06091f)] px-8 pt-10 text-center text-3xl font-semibold text-white/85">
+            {title}
+          </div>
+        )}
+
+        <div className="p-5 sm:p-7">
+          <h2 className="mb-2 text-2xl font-bold text-white">{title}</h2>
+          <p className="mb-4 text-neutral-400">{description}</p>
           {subDescription.map((subDesc, index) => (
-            <p key={index} className="mb-3 font-normal text-neutral-400">
+            <p key={index} className="mb-3 text-neutral-400">
               {subDesc}
             </p>
           ))}
-          
-          <div className="flex items-center justify-between mt-4">
-            <div className="flex gap-3">
-              {tags.map((tag) => (
-                <img
-                  key={tag.id || tag.name} // Fallback to name if ID isn't present
-                  src={tag.path}
-                  alt={tag.name}
-                  className="rounded-lg size-10 hover-animation"
-                />
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span
+                key={tag.id || tag.name}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-sand"
+              >
+                {tag.name}
+              </span>
+            ))}
+          </div>
+
+          {links.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:border-aqua hover:text-aqua"
+                >
+                  {link.label}
+                  <img
+                    src="/assets/arrow-up.svg"
+                    className="size-4"
+                    alt=""
+                  />
+                </a>
               ))}
             </div>
-            
-            {/* FIXED: Added href here, changed to target="_blank" for cleaner UX */}
-            <a 
-              href={href} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="inline-flex items-center gap-1 font-medium cursor-pointer hover-animation text-white"
-            >
-              View Project{" "}
-              <img src="assets/arrow-up.svg" className="size-4" alt="Arrow pointing up right" />
-            </a>
-          </div>
+          )}
         </div>
       </motion.div>
     </div>

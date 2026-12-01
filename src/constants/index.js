@@ -1,94 +1,197 @@
-import { px } from "motion/react";
-import { RGBA_ASTC_12x10_Format } from "three";
-
 export const myProjects = [
   {
     id: 1,
-    title: "Anthola Travel – Intelligent Bus Booking Platform",
+    category: "Developer Platform",
+    title: "UIVerse Hub",
     description:
-      "A production-ready travel booking ecosystem enabling real-time seat reservations, secure digital payments, and role-based dashboards for customers and bus operators.",
+      "A platform for developers and designers to share, discover, preview, download, and bookmark reusable UI components.",
     subDescription: [
-      "Engineered real-time seat locking using WebSockets with TTL-based auto-release to eliminate double booking conflicts.",
-      "Designed a multi-role architecture supporting passengers and verified bus owners with dynamic inventory control.",
-      "Implemented JWT-based authentication with encrypted credentials and secure payment QR integration.",
-      "Built scalable REST APIs with optimized booking workflows and user history analytics dashboard.",
-      "Architected with performance-first design for mobile responsiveness and low-latency booking experience.",
+      "Built an organized component-sharing experience focused on making reusable UI easier to discover.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/anthola.jpg",
-    tags: [
-      { id: 1, name: "React", path: "/assets/logos/react.svg" },
-      { id: 2, name: "Node.js", path: "/assets/logos/nodejs.svg" },
-      { id: 3, name: "MongoDB", path: "/assets/logos/mongodb.svg" },
-      
+    links: [
+      { label: "GitHub", href: "https://github.com/ayushjoshi-dehub/UIVerse-Hub" },
     ],
+    tags: [{ id: 1, name: "TypeScript" }],
   },
-
   {
     id: 2,
-    title: "Inertia – Personal Assistant",
+    category: "Messaging Application",
+    title: "Bulbul",
     description:
-      "A locally-deployed intelligent AI assistant built for edge devices, combining computer vision, voice interaction, and task automation into a secure embedded ecosystem.",
+      "A web-based messaging application built to support real-time communication between users.",
     subDescription: [
-      "Developed real-time facial recognition for personalized identity-based system access.",
-      "Integrated object detection pipeline using optimized CV models for real-world interaction.",
-      "Engineered secure password + TTL session control system to prevent unauthorized access.",
-      "Implemented speech-to-text and natural voice response engine with reminders, weather, time tracking, and task memory.",
-      "Designed hybrid architecture supporting both cloud APIs and offline LLM inference.",
+      "Deployed the application for users to try online.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/inertia.jpg",
-    tags: [
-      { id: 1, name: "Python", path: "/assets/logos/python.svg" },
-      { id: 2, name: "OpenCV", path: "/assets/logos/opencv.svg" },
-      { id: 3, name: "Raspberry Pi", path: "/assets/logos/raspberrypi.svg" },
-      
+    links: [
+      { label: "GitHub", href: "https://github.com/ayushjoshi-dehub/bulbul" },
+      { label: "Live application", href: "https://bulbul-v1fe.onrender.com" },
     ],
+    tags: [{ id: 1, name: "Web Development" }, { id: 2, name: "Messaging" }],
   },
-
   {
     id: 3,
-    title: "AI PhotoBooth – Automated Smart Imaging System",
+    category: "Full-Stack Application",
+    title: "Social Media Application",
     description:
-      "An AI-driven automated photo booth solution delivering real-time face alignment, passport auto-formatting, background removal, and instant print layout generation.",
+      "A social web application built with Node.js, Express, MongoDB, and Mongoose, with authentication, server-rendered views, and profile image uploads.",
     subDescription: [
-      "Built high-precision face detection and alignment engine for consistent professional framing.",
-      "Integrated AI segmentation for real-time background removal and enhancement.",
-      "Automated 4x2 passport print layout generator optimized for studio deployment.",
-      "Designed QR-based payment interface with offline fallback architecture.",
-      "Engineered a production-ready pipeline for small business photo studios.",
+      "Implemented JWT authentication, EJS views, and image uploads with Multer.",
+      "Also developed a separate Vite-based version of the social application.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/photobooth.jpg",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/ayushjoshi-dehub/express-nodejs-mongo-social-app",
+      },
+      { label: "Vite Social", href: "https://github.com/ayushjoshi-dehub/vite_social" },
+    ],
     tags: [
-      { id: 1, name: "Python", path: "/assets/logos/python.svg" },
-      { id: 2, name: "OpenCV", path: "/assets/logos/opencv.svg" },
-      { id: 4, name: "Automation", path: "/assets/logos/git.svg" },
+      { id: 1, name: "JavaScript" },
+      { id: 2, name: "Node.js" },
+      { id: 3, name: "Express.js" },
+      { id: 4, name: "MongoDB" },
+      { id: 5, name: "JWT" },
+      { id: 6, name: "Multer" },
     ],
   },
-
   {
     id: 4,
-    title: "NovaStrike – 2D Space Combat Engine",
+    category: "Travel Platform",
+    title: "Anthola Tours and Travel",
     description:
-      "A high-performance arcade-style space shooter built with custom physics logic, dynamic enemy AI, and optimized rendering loop architecture.",
+      "A travel and tourism web application presenting tour packages and travel services, with responsive interfaces designed to improve the customer browsing experience.",
     subDescription: [
-      "Developed modular game architecture with collision physics and responsive input handling.",
-      "Implemented adaptive difficulty scaling and procedural enemy spawning system.",
-      "Optimized frame rendering loop to maintain stable FPS under high object density.",
-      "Designed score persistence and progressive gameplay mechanics.",
-      "Structured as a reusable 2D game engine prototype.",
+      "Designed and developed frontend interfaces for the company's tours and travel platform.",
+      "Translated business requirements into functional web interfaces and digital experiences.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/space-game.jpg",
+    image: "/assets/projects/anthola.jpg",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/ayushjoshi-dehub/Anthola-Tours-and-travel",
+      },
+      { label: "Live application", href: "https://antholatravels.vercel.app/" },
+    ],
     tags: [
-      { id: 1, name: "Python", path: "/assets/logos/python.svg" },
-      { id: 2, name: "PyGame", path: "/assets/logos/python.svg" },
-      { id: 3, name: "Game Dev", path: "/assets/logos/git.svg" },
+      { id: 1, name: "JavaScript" },
+      { id: 2, name: "TypeScript" },
+    ],
+  },
+  {
+    id: 5,
+    category: "AI Application",
+    title: "RAG Implementation",
+    description:
+      "A retrieval-augmented generation application for finding relevant information in class notes.",
+    subDescription: [
+      "Explored document-based knowledge retrieval and large language model workflows.",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/ayushjoshi-dehub/RAG-implementation",
+      },
+    ],
+    tags: [
+      { id: 1, name: "TypeScript" },
+      { id: 2, name: "RAG" },
+      { id: 3, name: "LLMs" },
+    ],
+  },
+  {
+    id: 6,
+    category: "Research",
+    title: "Glacial Lake Hazard and Human Risk Assessment",
+    description:
+      "A multi-sensor geospatial framework in development to analyze glacial lake hazards and assess potential human risk in Nepal.",
+    subDescription: [
+      "Exploring Sentinel-1 SAR, Sentinel-2 optical imagery, MODIS, and ERA5 datasets for multi-temporal glacial lake analysis.",
+      "Developing satellite-image processing workflows, monthly composites, and spatial analysis for lake monitoring.",
+    ],
+    tags: [
+      { id: 1, name: "Remote Sensing" },
+      { id: 2, name: "GIS" },
+      { id: 3, name: "Python" },
+      { id: 4, name: "Google Earth Engine" },
+    ],
+  },
+  {
+    id: 7,
+    category: "Research",
+    title: "Landslide Susceptibility Mapping",
+    description:
+      "A machine-learning framework in development for mapping landslide susceptibility in Ilam District, Nepal.",
+    subDescription: [
+      "Combining terrain, rainfall, land cover, soil, and landslide inventory data as spatial predictors.",
+      "Applying Random Forest classification and preparing features from elevation, CHIRPS rainfall, and satellite-based land-cover datasets.",
+    ],
+    tags: [
+      { id: 1, name: "Python" },
+      { id: 2, name: "Machine Learning" },
+      { id: 3, name: "GIS" },
+      { id: 4, name: "Google Earth Engine" },
+    ],
+  },
+  {
+    id: 8,
+    category: "Embedded & Automation",
+    title: "PhotoBooth Printing Kiosk",
+    description:
+      "A Raspberry Pi-based photo and document printing kiosk concept for automating document photography and printing workflows.",
+    subDescription: [
+      "Explored camera integration, document processing, and automated kiosk functionality.",
+    ],
+    image: "/assets/projects/photobooth.jpg",
+    links: [
+      { label: "GitHub", href: "https://github.com/ayushjoshi-dehub/PhotoBooth" },
+    ],
+    tags: [
+      { id: 1, name: "Python" },
+      { id: 2, name: "Raspberry Pi" },
+    ],
+  },
+  {
+    id: 9,
+    category: "AI & Computer Vision",
+    title: "Inertia Personal AI Assistant",
+    description:
+      "A Raspberry Pi-based personal assistant supporting voice interaction, text commands, and object- and face-recognition experiments.",
+    subDescription: [
+      "Explored local AI integration, speech processing, and hardware interaction.",
+    ],
+    image: "/assets/projects/inertia.jpg",
+    links: [
+      { label: "GitHub", href: "https://github.com/ayushjoshi-dehub/inertia" },
+    ],
+    tags: [
+      { id: 1, name: "Python" },
+      { id: 2, name: "AI" },
+      { id: 3, name: "Computer Vision" },
+    ],
+  },
+  {
+    id: 10,
+    category: "Game Development",
+    title: "FOAM FURY & XT-Racing",
+    description:
+      "Browser-based games built with HTML and JavaScript, alongside experiments in interactive game development with Python and Pygame.",
+    subDescription: [
+      "Explore FOAM FURY online or visit the XT-Racing project.",
+    ],
+    image: "/assets/projects/space-game.jpg",
+    links: [
+      {
+        label: "FOAM FURY GitHub",
+        href: "https://github.com/ayushjoshi-dehub/FOAM-FURY-web-game-",
+      },
+      { label: "Play FOAM FURY", href: "https://foamfury.netlify.app/" },
+      { label: "XT-Racing", href: "https://xtracing.vercel.app/" },
+    ],
+    tags: [
+      { id: 1, name: "JavaScript" },
+      { id: 2, name: "HTML" },
+      { id: 3, name: "Python" },
+      { id: 4, name: "Pygame" },
     ],
   },
 ];
@@ -114,23 +217,42 @@ export const mySocials = [
 
 export const experiences = [
   {
-    title: "+2",
-    address: "little angels,lalitpur",
-    date: "2020-2022",
+    title: "Frontend Developer",
+    job: "Anthola Tours and Travel",
+    date: "2022 – Present",
     contents: [
-      "Completed +2 education with a focus on science, achieving a strong academic record and developing a solid foundation in subjects like physics, chemistry, and mathematics.",
-      "Engaged in extracurricular activities, including coding clubs and science fairs, to enhance practical skills and foster a passion for technology.",
-      "Collaborated on projects that involved programming and problem-solving, further solidifying my interest in software development.",
+      "Designed and developed frontend interfaces for the company's tours and travel platform.",
+      "Built responsive layouts and website functionality to improve the customer browsing experience.",
+      "Translated business requirements into functional web interfaces and digital experiences.",
     ],
   },
   {
-    title: "computer Engineering",
-    address: "Advanced college of engineering and management, kathmandu",
-    date: "2023-2027",
+    title: "Core Developer",
+    job: "Advanced Robotics Club (ARC)",
+    date: "2023 – Present",
     contents: [
-    "Pursuing a Bachelor's degree in Computer Engineering, gaining comprehensive knowledge in software development, algorithms, data structures, and computer architecture.",
-    "Participating in internships and projects that provide hands-on experience with modern technologies and development practices.",
-    "Actively involved in coding competitions and hackathons, honing problem-solving skills and staying updated with industry trends.",  
+      "Contributed to technical projects and collaborative engineering initiatives within the robotics club.",
+      "Worked with teammates on technical problem-solving and project development.",
+      "Represented Nepal at Techfest, IIT Bombay, as part of the ARC team.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    title: "B.E. in Computer Engineering",
+    job: "Advanced College of Engineering and Management",
+    date: "2022 – Present",
+    contents: [
+      "Pursuing a bachelor's degree in Computer Engineering at Tribhuvan University, Nepal.",
+    ],
+  },
+  {
+    title: "Higher Secondary Education",
+    job: "Little Angels'",
+    date: "2020 – 2022",
+    contents: [
+      "Completed higher secondary education with a focus on science.",
     ],
   },
 ];

@@ -17,9 +17,13 @@ const About = () => {
             className="absolute scale-[1.75] -right-20 -top-4 md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
           />
           <div className="z-10">
-            <p className="headtext">Hi, I'm Ayush Joshi</p>
+            <p className="headtext">Hi, I&apos;m Ayush Joshi</p>
             <p className="subtext">
-Over the last four years, I have honed my frontend and backend development expertise to create dynamic, efficient, and user-focused web and software applications.
+              I&apos;m a Computer Engineering undergraduate and full-stack developer
+              building user-focused web applications, APIs, and database-backed
+              products. I work across frontend and backend development, with
+              additional experience in Python, Docker, and AI-powered
+              applications.
             </p>
           </div>
           <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-linear-to-t from-indigo" />
@@ -80,7 +84,7 @@ Over the last four years, I have honed my frontend and backend development exper
           <div className="z-10 w-[50%]">
             <p className="headtext">Time Zone</p>
             <p className="subtext">
-              I'm based in Mars, and open to remote work worldwide
+              I&apos;m based in Kathmandu, Nepal, and open to remote opportunities.
             </p>
           </div>
           <figure className="absolute left-[30%] top-[10%]">
@@ -99,10 +103,10 @@ Over the last four years, I have honed my frontend and backend development exper
         {/* Grid 5 */}
         <div className="grid-default-color grid-5">
           <div className="z-10 w-[50%]">
-            <p className="headText">Teck Stack</p>
+            <p className="headtext">Tech Stack</p>
             <p className="subtext">
-              I specialize in a variety of languages, frameworks, and tools taht
-              allow me to build robust and scalable applications
+              JavaScript, TypeScript, React, Node.js, Express, MongoDB, Python,
+              FastAPI, and more.
             </p>
           </div>
           <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">

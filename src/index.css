@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
 @import "tailwindcss";
+@source "./**/*.{js,jsx,ts,tsx}";
 @theme {
   --color-primary: #030412;
   --color-midnight: #06091f;
@@ -104,6 +105,11 @@ body {
 .nav-link {
   @apply text-lg md:text-base hover:text-white transition-colors;
 }
+
+.project-coverflow {
+  perspective: 1200px;
+}
+
 /* Button Components */
 .btn {
   @apply relative px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem];
