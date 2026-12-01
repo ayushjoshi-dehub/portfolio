@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 
 const ProjectDetails = ({
@@ -9,7 +10,7 @@ const ProjectDetails = ({
   links = [],
   closeModal,
 }) => {
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
       onClick={closeModal}
@@ -85,7 +86,8 @@ const ProjectDetails = ({
           )}
         </div>
       </motion.div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
