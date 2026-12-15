@@ -1,6 +1,8 @@
+import { motion } from "motion/react";
+import { DURATION, MOTION_EASE, VIEWPORT_CONFIG } from "../lib/motion";
+
 /**
- * Editorial numbered chapter header inspired by ysuriadesign.co's
- * structured dark portfolio hierarchy.
+ * Editorial numbered chapter header with mask-reveal animation on scroll.
  */
 const SectionHeader = ({ index, eyebrow, title, subtitle, action }) => {
   return (
@@ -12,7 +14,17 @@ const SectionHeader = ({ index, eyebrow, title, subtitle, action }) => {
           <span className="text-white/20">/</span>
           <span>{eyebrow}</span>
         </div>
-        <h2 className="text-heading">{title}</h2>
+        <div className="overflow-hidden">
+          <motion.h2
+            initial={{ y: "100%", opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: DURATION.reveal, ease: MOTION_EASE }}
+            className="text-heading"
+          >
+            {title}
+          </motion.h2>
+        </div>
         {subtitle && (
           <p className="mt-3 text-sm leading-relaxed text-neutral-400 md:text-base">
             {subtitle}
