@@ -1,21 +1,13 @@
 import { mySocials, SITE_META } from "../constants";
 
-const Footer = ({ isLite = false, onToggleLite }) => {
+const Footer = () => {
   return (
     <footer className="c-space flex flex-wrap items-center justify-between gap-5 pb-8 pt-4 text-xs text-neutral-400">
       <div className="mb-2 h-px w-full bg-linear-to-r from-transparent via-white/15 to-transparent" />
 
-      <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-500">
-        <span>© 2026 {SITE_META.name}</span>
-        <span className="text-white/20">/</span>
-        <button
-          type="button"
-          onClick={onToggleLite}
-          className="cursor-pointer underline decoration-white/20 underline-offset-4 transition hover:text-aqua"
-        >
-          {isLite ? "Full motion version" : "Lite version (slow connections)"}
-        </button>
-      </div>
+      <p className="font-mono text-xs text-neutral-500">
+        © 2026 {SITE_META.name}. All rights reserved.
+      </p>
 
       <div className="flex gap-2.5">
         {mySocials.map((social) => (

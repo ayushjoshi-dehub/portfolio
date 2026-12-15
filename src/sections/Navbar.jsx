@@ -2,24 +2,24 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 const LINKS = [
-  { label: "Work", id: "work", num: "01" },
-  { label: "Services", id: "services", num: "02" },
-  { label: "About", id: "about", num: "03" },
-  { label: "Experience", id: "experience", num: "04" },
-  { label: "Contact", id: "contact", num: "05" },
+  { label: "Work", id: "work" },
+  { label: "Services", id: "services" },
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
 ];
 
 function Navigation({ onLinkClick, activeSection }) {
   return (
     <ul className="relative z-20 flex flex-col items-center justify-center gap-2 lg:flex-row lg:gap-1">
-      {LINKS.map(({ label, id, num }) => {
+      {LINKS.map(({ label, id }) => {
         const isActive =
           activeSection === id ||
           (id === "experience" && activeSection === "education");
         return (
           <li
             key={id}
-            className="nav-li relative list-none rounded-full px-3 py-1.5"
+            className="nav-li relative list-none rounded-full px-3.5 py-1.5"
           >
             {isActive && (
               <motion.div
@@ -29,20 +29,13 @@ function Navigation({ onLinkClick, activeSection }) {
               />
             )}
             <a
-              className={`nav-link relative z-10 flex items-center gap-1.5 rounded-full px-1 text-center text-sm font-medium transition-colors ${
+              className={`nav-link relative z-10 block rounded-full px-1 text-center text-sm font-medium transition-colors ${
                 isActive ? "text-white" : "text-neutral-400 hover:text-white"
               }`}
               href={`#${id}`}
               onClick={onLinkClick}
               aria-current={isActive ? "location" : undefined}
             >
-              <span
-                className={`font-mono text-[10px] ${
-                  isActive ? "text-aqua" : "text-neutral-500"
-                }`}
-              >
-                {num}
-              </span>
               {label}
             </a>
           </li>
@@ -52,7 +45,7 @@ function Navigation({ onLinkClick, activeSection }) {
   );
 }
 
-const Navbar = ({ activeSection = "home", isLite = false, onToggleLite }) => {
+const Navbar = ({ activeSection = "home" }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
@@ -82,35 +75,20 @@ const Navbar = ({ activeSection = "home", isLite = false, onToggleLite }) => {
             <Navigation activeSection={activeSection} />
           </nav>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onToggleLite}
-              title="Toggle lightweight mode for slow connections"
-              className={`hidden cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition sm:inline-flex ${
-                isLite
-                  ? "border-amber/60 bg-amber/15 text-amber"
-                  : "border-white/10 bg-white/[0.03] text-neutral-400 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              {isLite ? "Lite: ON" : "Lite version"}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              className="flex cursor-pointer rounded-lg p-2 text-neutral-400 transition hover:bg-white/5 hover:text-white lg:hidden"
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
-            >
-              <img
-                src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
-                className="size-6"
-                alt=""
-              />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="flex cursor-pointer rounded-lg p-2 text-neutral-400 transition hover:bg-white/5 hover:text-white lg:hidden"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+          >
+            <img
+              src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
+              className="size-6"
+              alt=""
+            />
+          </button>
         </div>
       </div>
 
@@ -129,18 +107,6 @@ const Navbar = ({ activeSection = "home", isLite = false, onToggleLite }) => {
                 onLinkClick={closeMenu}
                 activeSection={activeSection}
               />
-              <div className="mt-4 flex justify-center border-t border-white/10 pt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onToggleLite();
-                    closeMenu();
-                  }}
-                  className="cursor-pointer rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-neutral-300"
-                >
-                  {isLite ? "Switch to Full Motion" : "Switch to Lite Version"}
-                </button>
-              </div>
             </nav>
           </motion.div>
         )}

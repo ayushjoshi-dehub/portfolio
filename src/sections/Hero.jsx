@@ -4,7 +4,11 @@ import ParallaxBackground from "../components/ParallaxBackground";
 
 const HeroScene = lazy(() => import("../components/HeroScene"));
 
-const Hero = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
+const Hero = ({
+  shouldAnimate = true,
+  enableHeavyEffects = true,
+  isMobile = false,
+}) => {
   const sectionRef = useRef(null);
   const scrollProgressRef = useRef(0);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
@@ -24,7 +28,7 @@ const Hero = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
 
   // Track normalized scroll progress across Hero for Astronaut drift & scale
   useEffect(() => {
-    if (!enableHeavyEffects) return;
+    if (!shouldAnimate) return;
 
     const onScroll = () => {
       const height = sectionRef.current?.offsetHeight || window.innerHeight || 1;
@@ -34,13 +38,13 @@ const Hero = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [enableHeavyEffects]);
+  }, [shouldAnimate]);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-12 c-space"
+      className="relative flex min-h-screen w-full items-center overflow-hidden pb-16 pt-16"
     >
       {shouldAnimate ? (
         <ParallaxBackground />
@@ -51,19 +55,22 @@ const Hero = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
         />
       )}
 
-      <HeroText
-        shouldAnimate={shouldAnimate}
-        enableMagnetic={enableHeavyEffects}
-      />
+      <div className="relative z-10 mx-auto w-full max-w-7xl c-space">
+        <HeroText
+          shouldAnimate={shouldAnimate}
+          enableMagnetic={enableHeavyEffects}
+        />
+      </div>
 
-      {enableHeavyEffects && (
+      {shouldAnimate && (
         <figure
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 h-full w-full"
         >
           <Suspense fallback={null}>
             <HeroScene
               isVisible={isHeroVisible}
+              isMobile={isMobile}
               scrollProgressRef={scrollProgressRef}
             />
           </Suspense>

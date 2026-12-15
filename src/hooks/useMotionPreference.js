@@ -1,14 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
-
-const LITE_STORAGE_KEY = "portfolio-lite-mode";
-
-const getInitialLiteMode = () => {
-  if (typeof window === "undefined") return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("lite") === "1") return true;
-  if (params.get("lite") === "0") return false;
-  return window.localStorage.getItem(LITE_STORAGE_KEY) === "true";
-};
+import { useEffect, useState } from "react";
 
 const detectLowPowerDevice = () => {
   if (typeof navigator === "undefined") return false;
@@ -34,7 +24,6 @@ export function useMotionPreference() {
       : false
   );
   const [isLowPower] = useState(detectLowPowerDevice);
-  const [isLite, setIsLite] = useState(getInitialLiteMode);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -51,22 +40,7 @@ export function useMotionPreference() {
     };
   }, []);
 
-  const toggleLiteMode = useCallback(() => {
-    setIsLite((prev) => {
-      const next = !prev;
-      window.localStorage.setItem(LITE_STORAGE_KEY, String(next));
-      const url = new URL(window.location.href);
-      if (next) {
-        url.searchParams.set("lite", "1");
-      } else {
-        url.searchParams.delete("lite");
-      }
-      window.history.replaceState({}, "", url.toString());
-      return next;
-    });
-  }, []);
-
-  const shouldAnimate = !prefersReducedMotion && !isLite;
+  const shouldAnimate = !prefersReducedMotion;
   const enableHeavyEffects = shouldAnimate && !isMobile;
   // Disable WebGL fluid cursor on mobile, low-power devices, and reduced motion
   const enableFluidCursor = enableHeavyEffects && !isLowPower;
@@ -75,8 +49,6 @@ export function useMotionPreference() {
     prefersReducedMotion,
     isMobile,
     isLowPower,
-    isLite,
-    toggleLiteMode,
     shouldAnimate,
     enableHeavyEffects,
     enableFluidCursor,

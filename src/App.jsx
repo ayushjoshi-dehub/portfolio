@@ -29,8 +29,7 @@ const SECTION_IDS = [
 
 const App = () => {
   const {
-    isLite,
-    toggleLiteMode,
+    isMobile,
     shouldAnimate,
     enableHeavyEffects,
     enableFluidCursor,
@@ -101,7 +100,7 @@ const App = () => {
   }, [shouldAnimate]);
 
   return (
-    <div className="container mx-auto max-w-7xl">
+    <div className="w-full overflow-x-clip">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -126,32 +125,31 @@ const App = () => {
         </Suspense>
       )}
 
-      <Navbar
-        activeSection={activeSection}
-        isLite={isLite}
-        onToggleLite={toggleLiteMode}
-      />
+      <Navbar activeSection={activeSection} />
 
       <main id="main-content">
         <Hero
           shouldAnimate={shouldAnimate}
           enableHeavyEffects={enableHeavyEffects}
+          isMobile={isMobile}
         />
-        <Projects
-          shouldAnimate={shouldAnimate}
-          enableHeavyEffects={enableHeavyEffects}
-        />
-        <Services shouldAnimate={shouldAnimate} />
-        <About enableHeavyEffects={enableHeavyEffects} />
-        <Experiences />
-        <Contact
-          onBackToTop={handleBackToTop}
-          enableMagnetic={enableHeavyEffects}
-          enableHeavyEffects={enableHeavyEffects}
-        />
-      </main>
 
-      <Footer isLite={isLite} onToggleLite={toggleLiteMode} />
+        <div className="mx-auto max-w-7xl">
+          <Projects
+            shouldAnimate={shouldAnimate}
+            enableHeavyEffects={enableHeavyEffects}
+          />
+          <Services shouldAnimate={shouldAnimate} />
+          <About enableHeavyEffects={enableHeavyEffects} />
+          <Experiences />
+          <Contact
+            onBackToTop={handleBackToTop}
+            enableMagnetic={enableHeavyEffects}
+            enableHeavyEffects={enableHeavyEffects}
+          />
+          <Footer />
+        </div>
+      </main>
 
       <ChapterProgress
         activeSection={activeSection}

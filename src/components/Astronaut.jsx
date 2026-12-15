@@ -36,12 +36,12 @@ export function Astronaut({ scrollProgressRef, ...props }) {
   useFrame((_, delta) => {
     if (!group.current) return;
     const scrollProgress = scrollProgressRef?.current ?? 0;
-    const baseScale = props.scale || 0.3;
-    const basePos = props.position || [1.3, -1, 0];
+    const baseScale = props.scale || 0.48;
+    const basePos = props.position || [1.4, -1.25, 0];
 
     const targetX = basePos[0] + scrollProgress * 0.9;
-    const targetY = ySpring.get() + scrollProgress * 0.85;
-    const targetScale = Math.max(0.18, baseScale * (1 - scrollProgress * 0.25));
+    const targetY = ySpring.get() - 0.25 + scrollProgress * 0.85;
+    const targetScale = Math.max(0.24, baseScale * (1 - scrollProgress * 0.25));
 
     easing.damp3(
       group.current.position,
@@ -63,8 +63,8 @@ export function Astronaut({ scrollProgressRef, ...props }) {
       {...props}
       dispose={null}
       rotation={[-Math.PI / 2, -0.2, 2.2]}
-      scale={props.scale || 0.3}
-      position={props.position || [1.3, -1, 0]}
+      scale={props.scale || 0.48}
+      position={props.position || [1.4, -1.25, 0]}
     >
       <group name="Sketchfab_Scene">
         <group name="Sketchfab_model">
