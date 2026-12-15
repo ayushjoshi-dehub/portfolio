@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { SITE_META } from "../constants";
+
 const CopyEmailButton = () => {
   const [copied, setCopied] = useState(false);
-  const email = "joshiayuh067@gmail.com";
+  const email = SITE_META.email;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(email);

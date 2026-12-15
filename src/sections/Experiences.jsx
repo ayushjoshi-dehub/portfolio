@@ -4,8 +4,22 @@ import { education, experiences } from "../constants";
 const Experiences = () => {
   return (
     <>
-      <Timeline id="experience" title="Work Experience" data={experiences} />
-      <Timeline id="education" title="Education" data={education} />
+      <Timeline
+        id="experience"
+        index="04"
+        eyebrow="Experience"
+        title="Work & Leadership"
+        subtitle="Hands-on frontend product work and collaborative robotics engineering."
+        data={experiences}
+      />
+      <Timeline
+        id="education"
+        index="04B"
+        eyebrow="Education"
+        title="Education"
+        subtitle="Academic foundation in computer engineering and applied sciences."
+        data={education}
+      />
     </>
   );
 };

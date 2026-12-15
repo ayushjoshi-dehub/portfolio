@@ -1,8 +1,9 @@
 "use client";
 import { useScroll, useTransform, motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
+import SectionHeader from "./SectionHeader";
 
-export const Timeline = ({ id, title, data }) => {
+export const Timeline = ({ id, index = "03", eyebrow = "Timeline", title, subtitle, data }) => {
   const ref = useRef(null);
   const containerRef = useRef(null);
   const [height, setHeight] = useState(0);
@@ -24,34 +25,57 @@ export const Timeline = ({ id, title, data }) => {
 
   return (
     <section id={id} className="c-space section-spacing" ref={containerRef}>
-      <h2 className="text-heading">{title}</h2>
-      <div ref={ref} className="relative pb-20">
+      <SectionHeader
+        index={index}
+        eyebrow={eyebrow}
+        title={title}
+        subtitle={subtitle}
+      />
+      <div ref={ref} className="relative pb-20 mt-4">
         {data.map((item) => (
           <div
             key={`${item.title}-${item.job}`}
-            className="flex justify-start pt-10 md:pt-40 md:gap-10"
+            className="flex justify-start pt-10 md:pt-32 md:gap-10"
           >
             <div className="sticky z-40 flex flex-col items-center self-start max-w-xs md:flex-row top-40 lg:max-w-sm md:w-full">
-              <div className="absolute flex items-center justify-center w-10 h-10 rounded-full -left-[15px] bg-midnight">
-                <div className="w-4 h-4 p-2 border rounded-full bg-neutral-800 border-neutral-700" />
+              <div className="absolute flex items-center justify-center w-10 h-10 rounded-full -left-[15px] bg-primary border border-white/10">
+                <div className="w-3.5 h-3.5 rounded-full bg-aqua/80 shadow-[0_0_12px_rgba(51,194,204,0.6)]" />
               </div>
-              <div className="flex-col hidden gap-2 text-xl font-bold md:flex md:pl-20 md:text-4xl text-neutral-300">
-                <h3>{item.date}</h3>
-                <h3 className="text-3xl text-neutral-400">{item.title}</h3>
-                <h3 className="text-3xl text-neutral-500">{item.job}</h3>
+              <div className="flex-col hidden gap-1.5 font-bold md:flex md:pl-20">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-amber">
+                  {item.date}
+                </span>
+                <h3 className="font-display text-2xl md:text-3xl text-white">
+                  {item.title}
+                </h3>
+                <h3 className="text-lg font-medium text-neutral-400">
+                  {item.job}
+                </h3>
               </div>
             </div>
 
             <div className="relative w-full pl-20 pr-4 md:pl-4">
-              <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden ">
-                <h3>{item.date}</h3>
-                <h3>{item.job}</h3>
+              <div className="block mb-4 text-left md:hidden">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-amber">
+                  {item.date}
+                </span>
+                <h3 className="mt-1 font-display text-xl font-bold text-white">
+                  {item.title}
+                </h3>
+                <h3 className="text-sm font-medium text-neutral-400">
+                  {item.job}
+                </h3>
               </div>
-              {item.contents.map((content, index) => (
-                <p className="mb-3 font-normal text-neutral-400" key={index}>
-                  {content}
-                </p>
-              ))}
+              <div className="rounded-2xl border border-white/[0.08] bg-obsidian/70 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                {item.contents.map((content, idx) => (
+                  <p
+                    className="mb-3 last:mb-0 text-sm md:text-base leading-relaxed font-normal text-neutral-300"
+                    key={idx}
+                  >
+                    {content}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
         ))}
@@ -66,7 +90,7 @@ export const Timeline = ({ id, title, data }) => {
               height: heightTransform,
               opacity: opacityTransform,
             }}
-            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-purple-500 via-lavender/50 to-transparent from-[0%] via-[10%] rounded-full"
+            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-aqua via-amber/60 to-transparent from-[0%] via-[15%] rounded-full"
           />
         </div>
       </div>
