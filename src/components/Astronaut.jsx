@@ -6,31 +6,57 @@ Source: https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a2
 Title: Tenhun Falling spaceman (FanArt)
 */
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useMotionValue, useSpring } from "motion/react";
 import { useFrame } from "@react-three/fiber";
+import { easing } from "maath";
 
-export function Astronaut(props) {
+export function Astronaut({ scrollProgressRef, ...props }) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF(
-    "/models/tenhun_falling_spaceman_fanart.glb"
+    "/models/tenhun_falling_spaceman_fanart.glb",
+    true
   );
   const { actions } = useAnimations(animations, group);
+
   useEffect(() => {
     if (animations.length > 0) {
       actions[animations[0].name]?.play();
     }
   }, [actions, animations]);
 
-  const yPosition = useMotionValue(5);
+  const yPosition = useMotionValue(4);
   const ySpring = useSpring(yPosition, { damping: 30 });
+
   useEffect(() => {
     ySpring.set(-1);
   }, [ySpring]);
-  useFrame(() => {
-    group.current.position.y = ySpring.get();
+
+  useFrame((_, delta) => {
+    if (!group.current) return;
+    const scrollProgress = scrollProgressRef?.current ?? 0;
+    const baseScale = props.scale || 0.3;
+    const basePos = props.position || [1.3, -1, 0];
+
+    const targetX = basePos[0] + scrollProgress * 0.9;
+    const targetY = ySpring.get() + scrollProgress * 0.85;
+    const targetScale = Math.max(0.18, baseScale * (1 - scrollProgress * 0.25));
+
+    easing.damp3(
+      group.current.position,
+      [targetX, targetY, basePos[2]],
+      0.2,
+      delta
+    );
+    easing.damp3(
+      group.current.scale,
+      [targetScale, targetScale, targetScale],
+      0.2,
+      delta
+    );
   });
+
   return (
     <group
       ref={group}
@@ -126,5 +152,3 @@ export function Astronaut(props) {
     </group>
   );
 }
-
-useGLTF.preload("/models/tenhun_falling_spaceman_fanart.glb");
