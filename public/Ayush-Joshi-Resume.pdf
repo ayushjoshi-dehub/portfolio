@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 3823 >> stream
+0.1 0.1 0.1 rg
+BT /F2 18 Tf 1 0 0 1 50 755 Tm (AYUSH JOSHI) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 50 738 Tm (Computer Engineering Student & Full-Stack Developer | Kathmandu, Nepal) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 723 Tm (Email: joshiayush067@gmail.com  |  Web: https://joshiayush.com.np  |  GitHub: github.com/ayushjoshi-dehub) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 50 695 Tm (SUMMARY) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 680 Tm (Full-stack developer and Computer Engineering undergraduate building fast web apps, APIs, and AI-powered) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 667 Tm (products for startups and growing businesses. Experienced across React, TypeScript, Node.js, Python, and Docker.) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 50 640 Tm (EXPERIENCE) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 624 Tm (Frontend Developer - Anthola Tours and Travel \(2022 - Present\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 610 Tm (- Designed and built responsive customer-facing interfaces for tour packages and travel services.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 597 Tm (- Translated business requirements into clean, mobile-friendly digital booking experiences.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 577 Tm (Core Developer - Advanced Robotics Club \(ARC\) \(2023 - Present\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 563 Tm (- Contributed to collaborative engineering builds and technical problem-solving initiatives.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 550 Tm (- Represented Nepal at Techfest, IIT Bombay as part of the ARC team.) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 50 522 Tm (SELECTED PROJECTS) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 506 Tm (Anthola Tours and Travel \(TypeScript, JavaScript, Responsive UI\) - antholatravels.vercel.app) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 492 Tm (- Shipped a responsive travel platform streamlining destination discovery on mobile and desktop.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 474 Tm (Bulbul \(Web Development, Real-Time Messaging\) - bulbul-v1fe.onrender.com) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 460 Tm (- Built and deployed a real-time browser messaging application with clean conversation threads.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 442 Tm (UIVerse Hub \(TypeScript, UI Systems\) - github.com/ayushjoshi-dehub/UIVerse-Hub) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 428 Tm (- Engineered a reusable UI component platform for previewing, bookmarking, and sharing components.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 410 Tm (RAG Implementation \(TypeScript, RAG, LLMs\) - github.com/ayushjoshi-dehub/RAG-implementation) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 396 Tm (- Built a document-retrieval AI pipeline for instant semantic answers grounded in class notes.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 378 Tm (Additional Work: Social Media App \(Node/Express/MongoDB/JWT\), Glacial Lake & Landslide ML GIS Research,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 365 Tm (PhotoBooth Raspberry Pi Kiosk, Inertia AI Assistant, and FOAM FURY / XT-Racing browser games.) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 50 338 Tm (EDUCATION) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 322 Tm (B.E. in Computer Engineering - Advanced College of Engineering and Management \(Tribhuvan Univ., 2022 - Present\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 307 Tm (Higher Secondary Education \(Science\) - Little Angels' \(2020 - 2022\)) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 50 280 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 265 Tm (Frontend: React, TypeScript, JavaScript, Tailwind CSS, Vite, HTML5, CSS3, Motion / GSAP) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 252 Tm (Backend & Data: Node.js, Express.js, MongoDB, Mongoose, Python, FastAPI, SQLite, REST APIs, JWT) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 239 Tm (AI, Embedded & Tooling: RAG, LLMs, OpenCV, Google Earth Engine, Raspberry Pi, Docker, Git) Tj ET
+0.8 w 0.75 0.75 0.75 RG 50 690 m 562 690 l S
+0.8 w 0.75 0.75 0.75 RG 50 635 m 562 635 l S
+0.8 w 0.75 0.75 0.75 RG 50 517 m 562 517 l S
+0.8 w 0.75 0.75 0.75 RG 50 333 m 562 333 l S
+0.8 w 0.75 0.75 0.75 RG 50 275 m 562 275 l S
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004126 00000 n 
+0000004196 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+4271
+%%EOF

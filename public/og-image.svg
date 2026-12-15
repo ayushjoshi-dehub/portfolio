@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#05060E" />
+  <circle cx="960" cy="140" r="280" fill="#33C2CC" fill-opacity="0.14" />
+  <circle cx="260" cy="520" r="240" fill="#7A57DB" fill-opacity="0.14" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" stroke="rgba(255,255,255,0.12)" />
+  <circle cx="112" cy="124" r="6" fill="#57DB96" />
+  <text x="132" y="130" fill="#D4D4D8" font-family="monospace" font-size="20" letter-spacing="3">OPEN FOR WORK · BOOKING JAN 2027</text>
+  <text x="104" y="275" fill="#FFFFFF" font-family="sans-serif" font-size="76" font-weight="700">Ayush Joshi</text>
+  <text x="104" y="348" fill="#A1A1AA" font-family="sans-serif" font-size="34">Full-Stack Developer &amp; UI Engineer</text>
+  <text x="104" y="425" fill="#71717A" font-family="sans-serif" font-size="24">Fast, accessible web apps, APIs, and applied AI systems — from sketch to shipped.</text>
+  <text x="104" y="510" fill="#F0B35C" font-family="monospace" font-size="20">joshiayush.com.np · Kathmandu, Nepal</text>
+</svg>

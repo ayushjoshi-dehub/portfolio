@@ -1,40 +1,125 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import Card from "../components/Card";
-import { Globe } from "../components/globe";
 import CopyEmailButton from "../components/CopyEmailButton";
 import { Frameworks } from "../components/Frameworks";
+import Marquee from "../components/Marquee";
+import SectionHeader from "../components/SectionHeader";
+import { proofPoints, SITE_META, techMarquee } from "../constants";
 
-const About = () => {
+const Globe = lazy(() =>
+  import("../components/globe").then((mod) => ({ default: mod.Globe }))
+);
+
+const About = ({ enableHeavyEffects = true }) => {
   const grid2Container = useRef();
+
   return (
-    <section className="c-space section-spacing" id="about">
-      <h2 className="text-heading">About Me</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12">
+    <section className="c-space mt-24 md:mt-32" id="about">
+      <SectionHeader
+        index="03"
+        eyebrow="About"
+        title="Builder Focused on Real Outcomes"
+        subtitle="Computer Engineering undergraduate & full-stack developer based in Kathmandu, shipping clean web products and applied AI systems."
+      />
+
+      {/* Story + Photo + Proof Points */}
+      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-obsidian/90 p-6 sm:p-8 lg:col-span-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <img
+              src="/assets/profile.webp"
+              alt={`${SITE_META.name} portrait`}
+              loading="lazy"
+              width="96"
+              height="96"
+              className="size-24 shrink-0 rounded-2xl border border-aqua/40 object-cover"
+            />
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-amber">
+                {SITE_META.location} · Remote-ready
+              </p>
+              <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                {SITE_META.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                I work across frontend UI engineering, backend Node/Python APIs,
+                and AI retrieval workflows—turning unclear product ideas into
+                fast, maintainable software that users enjoy.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-4">
+            {proofPoints.map((item) => (
+              <div key={item.label}>
+                <p className="font-display text-2xl font-bold text-white sm:text-3xl">
+                  {item.value}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid-special-color flex flex-col items-center justify-center gap-4 text-center lg:col-span-4">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/80">
+            {SITE_META.availability}
+          </p>
+          <p className="font-display text-2xl font-bold text-white">
+            Have a project in mind?
+          </p>
+          <CopyEmailButton />
+        </div>
+      </div>
+
+      {/* Tech Stack Marquee */}
+      <div className="relative mt-6 overflow-hidden rounded-2xl border border-white/[0.08] bg-obsidian/70 py-3">
+        <Marquee pauseOnHover className="[--duration:26s]">
+          {techMarquee.map((tech) => (
+            <span
+              key={tech}
+              className="mx-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-neutral-300"
+            >
+              <span className="size-1.5 rounded-full bg-aqua/80" />
+              {tech}
+            </span>
+          ))}
+        </Marquee>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-primary to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-primary to-transparent" />
+      </div>
+
+      {/* Interactive Bento */}
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[17rem]">
         {/* Grid 1 */}
         <div className="flex items-end grid-default-color grid-1">
           <img
-            src="/assets/coding-pov.png"
+            src="/assets/coding-pov.webp"
+            alt="Code editor workspace illustration"
+            loading="lazy"
+            width="1200"
+            height="735"
             className="absolute scale-[1.75] -right-20 -top-4 md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
           />
           <div className="z-10">
-            <p className="headtext">Hi, I&apos;m Ayush Joshi</p>
+            <p className="headtext">End-to-End Engineering</p>
             <p className="subtext">
-              I&apos;m a Computer Engineering undergraduate and full-stack developer
-              building user-focused web applications, APIs, and database-backed
-              products. I work across frontend and backend development, with
-              additional experience in Python, Docker, and AI-powered
-              applications.
+              From responsive React interfaces to Express/FastAPI services,
+              Docker containers, and database-backed deployments.
             </p>
           </div>
-          <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-linear-to-t from-indigo" />
+          <div className="pointer-events-none absolute inset-x-0 -bottom-4 h-1/2 sm:h-1/3 bg-linear-to-t from-obsidian" />
         </div>
+
         {/* Grid 2 */}
         <div className="grid-default-color grid-2">
           <div
             ref={grid2Container}
             className="flex items-center justify-center w-full h-full"
           >
-            <p className="flex items-end text-5xl text-gray-500">
+            <p className="flex items-end text-4xl font-display text-gray-500/80">
               CODE IS CRAFT
             </p>
             <Card
@@ -54,62 +139,45 @@ const About = () => {
             />
             <Card
               style={{ rotate: "-45deg", top: "55%", left: "0%" }}
-              text="Design Principles"
+              text="Clean UI"
               containerRef={grid2Container}
             />
             <Card
               style={{ rotate: "20deg", top: "10%", left: "38%" }}
-              text="SRP"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "30deg", top: "70%", left: "70%" }}
-              image="assets/logos/csharp-pink.png"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "70%", left: "25%" }}
-              image="assets/logos/dotnet-pink.png"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "5%", left: "10%" }}
-              image="assets/logos/blazor-pink.png"
+              text="API Design"
               containerRef={grid2Container}
             />
           </div>
         </div>
+
         {/* Grid 3 */}
         <div className="grid-black-color grid-3">
-          <div className="z-10 w-[50%]">
+          <div className="z-10 w-[55%]">
             <p className="headtext">Time Zone</p>
             <p className="subtext">
-              I&apos;m based in Kathmandu, Nepal, and open to remote opportunities.
+              Based in Kathmandu, Nepal (UTC+5:45), collaborating seamlessly
+              with global remote teams.
             </p>
           </div>
-          <figure className="absolute left-[30%] top-[10%]">
-            <Globe />
-          </figure>
+          {enableHeavyEffects && (
+            <figure className="absolute left-[30%] top-[10%]">
+              <Suspense fallback={null}>
+                <Globe />
+              </Suspense>
+            </figure>
+          )}
         </div>
-        {/* Grid 4 */}
-        <div className="grid-special-color grid-4">
-          <div className="flex flex-col items-center justify-center gap-4 size-full">
-            <p className="text-center headtext">
-              Do you want to start a project together?
-            </p>
-            <CopyEmailButton />
-          </div>
-        </div>
+
         {/* Grid 5 */}
-        <div className="grid-default-color grid-5">
-          <div className="z-10 w-[50%]">
-            <p className="headtext">Tech Stack</p>
+        <div className="grid-default-color grid-5 md:col-span-6">
+          <div className="z-10 md:w-[48%]">
+            <p className="headtext">Core Stack</p>
             <p className="subtext">
               JavaScript, TypeScript, React, Node.js, Express, MongoDB, Python,
-              FastAPI, and more.
+              FastAPI, Docker, and applied AI workflows.
             </p>
           </div>
-          <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">
+          <div className="absolute inset-y-0 md:inset-y-6 w-full h-full start-[50%] md:scale-115">
             <Frameworks />
           </div>
         </div>
