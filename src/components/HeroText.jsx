@@ -5,7 +5,7 @@ import { DURATION, MOTION_EASE } from "../lib/motion";
 const HEADLINE_LINES = [
   "Ayush Joshi —",
   "Full-Stack Developer",
-  "&amp; UI Engineer in Nepal.",
+  "& UI Engineer in Nepal.",
 ];
 
 const HeroText = ({ shouldAnimate = true, enableMagnetic = true }) => {

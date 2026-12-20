@@ -7,7 +7,7 @@ const LINKS = [
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Contact", id: "contact" },
-  { label: "Explorable space portfolio", id: "explore" },
+  { label: "Explore portfolio", id: "explore" },
 ];
 
 function Navigation({ onLinkClick, activeSection }) {
@@ -43,7 +43,7 @@ function Navigation({ onLinkClick, activeSection }) {
               onClick={onLinkClick}
               aria-current={isActive ? "location" : undefined}
               aria-label={
-                isExplore ? "Explore my portfolio as a space game" : undefined
+                isExplore ? "Explore the space-themed portfolio" : undefined
               }
             >
               {label}
