@@ -46,6 +46,20 @@ const About = ({ enableHeavyEffects = true }) => {
                 and AI retrieval workflows—turning unclear product ideas into
                 fast, maintainable software that users enjoy.
               </p>
+              <p className="mt-6 text-sm leading-relaxed text-neutral-300 sm:text-base max-w-lg">
+                I am Ayush Joshi, a full-stack developer and UI engineer based
+                in Kathmandu, Nepal. I build responsive React interfaces,
+                Node.js and Python backends, REST APIs, and AI-powered
+                applications using retrieval-augmented generation. My work
+                spans travel platforms, real-time messaging apps, developer
+                component hubs, geospatial ML tools, and embedded hardware
+                projects. I am currently pursuing a Computer Engineering
+                degree and am open to freelance, contract, and full-time
+                opportunities with startups and small businesses worldwide. I
+                specialize in turning unclear product ideas into fast,
+                maintainable software that users enjoy, with a focus on
+                performance, accessibility, and clean code.
+              </p>
             </div>
           </div>
 

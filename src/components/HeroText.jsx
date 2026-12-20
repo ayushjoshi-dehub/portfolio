@@ -3,9 +3,9 @@ import MagneticButton from "./MagneticButton";
 import { DURATION, MOTION_EASE } from "../lib/motion";
 
 const HEADLINE_LINES = [
-  "I build fast, modern",
-  "web apps for startups",
-  "and businesses.",
+  "Ayush Joshi —",
+  "Full-Stack Developer",
+  "&amp; UI Engineer in Nepal.",
 ];
 
 const HeroText = ({ shouldAnimate = true, enableMagnetic = true }) => {

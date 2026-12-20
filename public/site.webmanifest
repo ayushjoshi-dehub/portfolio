@@ -1,0 +1,22 @@
+{
+  "name": "Ayush Joshi — Full-Stack Developer & UI Engineer",
+  "short_name": "Ayush Joshi",
+  "description": "Portfolio of Ayush Joshi, a full-stack developer and UI engineer from Kathmandu, Nepal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060e",
+  "theme_color": "#05060e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
