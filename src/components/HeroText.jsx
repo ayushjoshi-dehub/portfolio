@@ -3,9 +3,8 @@ import MagneticButton from "./MagneticButton";
 import { DURATION, MOTION_EASE } from "../lib/motion";
 
 const HEADLINE_LINES = [
-  "Ayush Joshi —",
-  "Full-Stack Developer",
-  "& UI Engineer in Nepal.",
+  "Building fast web apps,",
+  "APIs & AI tools.",
 ];
 
 const HeroText = ({ shouldAnimate = true, enableMagnetic = true }) => {
@@ -31,7 +30,7 @@ const HeroText = ({ shouldAnimate = true, enableMagnetic = true }) => {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-75" />
           <span className="relative inline-flex size-2 rounded-full bg-mint" />
         </span>
-        <span>Open for freelance, 2027</span>
+        <span>Open for freelance</span>
       </motion.div>
 
       {/* Consistent desktop & mobile split-text masked headline */}
