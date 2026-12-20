@@ -30,8 +30,8 @@ const HeroScene = ({
       <Suspense fallback={<Loader />}>
         <Float>
           <Astronaut
-            scale={isMobile ? 0.32 : 0.48}
-            position={isMobile ? [0, -1.65, 0] : [1.35, -1.2, 0]}
+            scale={isMobile ? 0.42 : 0.62}
+            position={isMobile ? [0, -1.5, 0] : [0, -1.3, 0]}
             scrollProgressRef={scrollProgressRef}
           />
         </Float>

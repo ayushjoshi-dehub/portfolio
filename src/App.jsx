@@ -9,7 +9,6 @@ import Experiences from "./sections/Experiences";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import IntroLoader from "./components/IntroLoader";
-import CustomCursor from "./components/CustomCursor";
 import ChapterProgress from "./components/ChapterProgress";
 import StickyHireButton from "./components/StickyHireButton";
 import { useMotionPreference } from "./hooks/useMotionPreference";
@@ -106,7 +105,6 @@ const App = () => {
       </a>
 
       <IntroLoader disabled={!shouldAnimate} />
-      <CustomCursor enabled={enableHeavyEffects} />
 
       {enableFluidCursor && (
         <Suspense fallback={null}>

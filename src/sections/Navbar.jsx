@@ -7,15 +7,18 @@ const LINKS = [
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Contact", id: "contact" },
+  { label: "Explorable space portfolio", id: "explore" },
 ];
 
 function Navigation({ onLinkClick, activeSection }) {
   return (
     <ul className="relative z-20 flex flex-col items-center justify-center gap-2 lg:flex-row lg:gap-1">
       {LINKS.map(({ label, id }) => {
-        const isActive =
+        const isExplore = id === "explore";
+        const isActive = !isExplore && (
           activeSection === id ||
-          (id === "experience" && activeSection === "education");
+          (id === "experience" && activeSection === "education")
+        );
         return (
           <li
             key={id}
@@ -29,12 +32,19 @@ function Navigation({ onLinkClick, activeSection }) {
               />
             )}
             <a
-              className={`nav-link relative z-10 block rounded-full px-1 text-center text-sm font-medium transition-colors ${
-                isActive ? "text-white" : "text-neutral-400 hover:text-white"
+              className={`nav-link relative z-10 block rounded-full text-center text-sm font-medium transition-colors ${
+                isExplore
+                  ? "border border-aqua/50 bg-aqua/10 px-4 py-1.5 text-aqua hover:border-aqua hover:bg-aqua/20 hover:text-white"
+                  : `px-1 ${isActive ? "text-white" : "text-neutral-400 hover:text-white"}`
               }`}
-              href={`#${id}`}
+              href={isExplore ? "/Explorable%20space%20portfolio.html" : `#${id}`}
+              target={isExplore ? "_blank" : undefined}
+              rel={isExplore ? "noopener noreferrer" : undefined}
               onClick={onLinkClick}
               aria-current={isActive ? "location" : undefined}
+              aria-label={
+                isExplore ? "Explore my portfolio as a space game" : undefined
+              }
             >
               {label}
             </a>

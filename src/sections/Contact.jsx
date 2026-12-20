@@ -93,7 +93,7 @@ const Contact = ({
       console.error(error);
       showAlertMessage(
         "danger",
-        "Could not send right now. Please reach out via email or WhatsApp."
+        "Could not send right now. Please reach out via email."
       );
     }
   };
@@ -132,7 +132,7 @@ const Contact = ({
       />
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Direct Contact, WhatsApp & Socials */}
+        {/* Direct Contact & Socials */}
         <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-midnight/90 p-6 sm:p-8 lg:col-span-5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-mint">
@@ -146,7 +146,7 @@ const Contact = ({
 
             <p className="mt-3 text-sm leading-relaxed text-neutral-400">
               Startups, SaaS teams, and local businesses: reach out directly by
-              email, WhatsApp, or the form.
+              email or the form.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -155,16 +155,6 @@ const Contact = ({
                 className="inline-flex items-center gap-2 rounded-full border border-aqua/50 bg-aqua/10 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white transition hover:bg-aqua hover:text-primary"
               >
                 <span>Email</span>
-                <img src="/assets/arrow-up.svg" alt="" className="size-3.5" />
-              </a>
-
-              <a
-                href={SITE_META.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-mint transition hover:bg-mint hover:text-primary"
-              >
-                <span>WhatsApp</span>
                 <img src="/assets/arrow-up.svg" alt="" className="size-3.5" />
               </a>
 

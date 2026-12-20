@@ -3,10 +3,8 @@ export const SITE_META = {
   role: "Computer Engineering Student & Full-Stack Developer",
   location: "Kathmandu, Nepal",
   email: "joshiayush067@gmail.com",
-  whatsappUrl:
-    "https://wa.me/?text=Hi%20Ayush%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
   canonicalUrl: "https://joshiayush.com.np",
-  availability: "Open for freelance, 2027",
+  availability: "Kathmandu, Nepal",
   targetClients: "Startups & small businesses needing websites, web apps, and AI features",
 };
 

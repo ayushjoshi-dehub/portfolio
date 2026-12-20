@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Project, { CaseStudyCard } from "../components/Project";
 import CaseStudyView from "../components/CaseStudyView";
@@ -53,12 +53,15 @@ const Projects = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
     setActiveIndex(0);
   };
 
-  const showProject = (index) => {
-    if (filteredMoreWork.length === 0) return;
-    setActiveIndex(
-      (index + filteredMoreWork.length) % filteredMoreWork.length
-    );
-  };
+  const showProject = useCallback(
+    (index) => {
+      if (filteredMoreWork.length === 0) return;
+      setActiveIndex(
+        (index + filteredMoreWork.length) % filteredMoreWork.length
+      );
+    },
+    [filteredMoreWork.length]
+  );
 
   const handleKeyDown = (event) => {
     if (event.key === "ArrowRight") {
@@ -75,6 +78,13 @@ const Projects = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
       showProject(activeIndex + (info.offset.x < 0 ? 1 : -1));
     }
   };
+
+  // Auto-advance the More Work carousel
+  useEffect(() => {
+    if (!shouldAnimate || filteredMoreWork.length === 0) return;
+    const timer = setInterval(() => showProject(activeIndex + 1), 4000);
+    return () => clearInterval(timer);
+  }, [shouldAnimate, filteredMoreWork.length, activeIndex, showProject]);
 
   const nextProject = useMemo(() => {
     if (!selectedProject) return null;
@@ -96,7 +106,7 @@ const Projects = ({ shouldAnimate = true, enableHeavyEffects = true }) => {
         {/* 4 Flagship Case Studies */}
         <div
           ref={cardsRef}
-          className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
+          className="relative mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
         >
           {featuredProjects.map((project) => (
             <CaseStudyCard
